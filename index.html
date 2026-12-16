@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Photo Gallery</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; }
+    #image {
+      max-width: 600px; height: 350px; margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      background: #3b1d8f center / cover no-repeat;
+      color: #fff; font-size: 1.4em; text-shadow: 0 0 4px #000;
+    }
+    .preview { width: 30%; max-width: 190px; }
+    .preview:focus { outline: 4px solid #3b1d8f; }
+  </style>
+  <script>
+    function upDate(previewPic) {
+      console.log(previewPic.alt, previewPic.src);
+      const image = document.getElementById("image");
+      image.textContent = previewPic.alt;
+      image.style.backgroundImage = "url('" + previewPic.src + "')";
+    }
+
+    function unDo() {
+      const image = document.getElementById("image");
+      image.textContent = "Hover over an image below to display here.";
+      image.style.backgroundImage = "url('')";
+    }
+
+    function addTabIndex() {
+      console.log("Page loaded");
+      const pictures = document.querySelectorAll(".preview");
+      for (let i = 0; i < pictures.length; i++) {
+        pictures[i].setAttribute("tabindex", "0");
+      }
+    }
+  </script>
+</head>
+<body onload="addTabIndex()">
+  <main>
+    <h1>My Photo Gallery</h1>
+    <div id="image">Hover over an image below to display here.</div>
+
+    <img class="preview" src="https://picsum.photos/id/10/600/400" alt="Forest landscape" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img class="preview" src="https://picsum.photos/id/29/600/400" alt="Mountain view" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img class="preview" src="https://picsum.photos/id/237/600/400" alt="Black puppy" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img class="preview" src="https://picsum.photos/id/1003/600/400" alt="Young deer" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img class="preview" src="https://picsum.photos/id/1015/600/400" alt="River in a valley" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+    <img class="preview" src="https://picsum.photos/id/1025/600/400" alt="Pug wrapped in a blanket" onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+  </main>
+</body>
+</html>
